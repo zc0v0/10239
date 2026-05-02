@@ -1,0 +1,77 @@
+2026-05-02 16:06:01.610565+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Unknown data type: "IDX_TRANS_NO"; SQL statement:
+-- 交易流水表（内部系统）
+CREATE TABLE IF NOT EXISTS internal_transaction (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    trans_no VARCHAR(64) NOT NULL UNIQUE,
+    channel VARCHAR(32) NOT NULL,
+    amount DECIMAL(18,2) NOT NULL,
+    trans_time TIMESTAMP NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    merchant_no VARCHAR(64),
+    order_no VARCHAR(64),
+    fee DECIMAL(18,2),
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_trans_no (trans_no),
+    INDEX idx_channel (channel),
+    INDEX idx_trans_time (trans_time)
+) [50004-240]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.readIfDataType1(Parser.java:5908)
+	at org.h2.command.Parser.readIfDataType(Parser.java:5739)
+	at org.h2.command.Parser.parseColumnWithType(Parser.java:5721)
+	at org.h2.command.Parser.parseColumnForTable(Parser.java:5600)
+	at org.h2.command.Parser.parseTableColumnDefinition(Parser.java:8983)
+	at org.h2.command.Parser.parseCreateTable(Parser.java:8926)
+	at org.h2.command.Parser.parseCreate(Parser.java:6483)
+	at org.h2.command.Parser.parsePrepared(Parser.java:648)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:647)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:563)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1160)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at com.reconciliation.util.DBInitializer.initialize(DBInitializer.java:29)
+	at com.reconciliation.Main.main(Main.java:22)
+2026-05-02 16:31:35.318321+08:00 jdbc[120]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Function "DATE" not found; SQL statement:
+SELECT * FROM internal_transaction WHERE channel = ? AND DATE(trans_time) = ? ORDER BY trans_time [90022-240]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.readFunction(Parser.java:3775)
+	at org.h2.command.Parser.readTermWithIdentifier(Parser.java:5158)
+	at org.h2.command.Parser.readTerm(Parser.java:4844)
+	at org.h2.command.Parser.readFactor(Parser.java:3326)
+	at org.h2.command.Parser.readSum(Parser.java:3313)
+	at org.h2.command.Parser.readConcat(Parser.java:3278)
+	at org.h2.command.Parser.readCondition(Parser.java:3068)
+	at org.h2.command.Parser.readExpressionWithGlobalConditions(Parser.java:2980)
+	at org.h2.command.Parser.parseSelect(Parser.java:2816)
+	at org.h2.command.Parser.parseQueryPrimary(Parser.java:2695)
+	at org.h2.command.Parser.parseQueryTerm(Parser.java:2550)
+	at org.h2.command.Parser.parseQueryExpressionBody(Parser.java:2529)
+	at org.h2.command.Parser.parseQueryExpressionBodyAndEndOfQuery(Parser.java:2522)
+	at org.h2.command.Parser.parseQueryExpression(Parser.java:2515)
+	at org.h2.command.Parser.parseQuery(Parser.java:2482)
+	at org.h2.command.Parser.parsePrepared(Parser.java:613)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:647)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:563)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1160)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:315)
+	at com.reconciliation.dao.BaseDAO.executeQueryForList(BaseDAO.java:42)
+	at com.reconciliation.dao.InternalTransactionDAO.findByChannelAndDate(InternalTransactionDAO.java:58)
+	at com.reconciliation.engine.ReconciliationEngine.reconcileChannel(ReconciliationEngine.java:83)
+	at com.reconciliation.engine.ReconciliationEngine.executeReconciliation(ReconciliationEngine.java:62)
+	at com.reconciliation.Main.executeReconciliation(Main.java:160)
+	at com.reconciliation.Main.main(Main.java:63)

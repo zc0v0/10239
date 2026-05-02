@@ -1,0 +1,301 @@
+* {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", "SimHei", "黑体", "SimSun", "宋体", "STKaiti", "楷体", sans-serif;
+}
+
+.root {
+    -fx-font-size: 13px;
+    -fx-background-color: #fafafa;
+}
+
+.tab-pane {
+    -fx-tab-min-width: 120px;
+    -fx-open-tab-animation: NONE;
+    -fx-close-tab-animation: NONE;
+}
+
+.tab {
+    -fx-background-color: #e0e0e0;
+    -fx-padding: 10 20;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.tab:selected {
+    -fx-background-color: #2196F3;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+.tab-label {
+    -fx-text-fill: #333333;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.button:hover {
+    -fx-background-color: #1976D2;
+}
+
+.button:pressed {
+    -fx-background-color: #1565C0;
+}
+
+.button:disabled {
+    -fx-background-color: #bdbdbd;
+}
+
+.button-danger {
+    -fx-background-color: #f44336;
+}
+
+.button-danger:hover {
+    -fx-background-color: #d32f2f;
+}
+
+.button-success {
+    -fx-background-color: #4CAF50;
+}
+
+.button-success:hover {
+    -fx-background-color: #388E3C;
+}
+
+.button-warning {
+    -fx-background-color: #FF9800;
+}
+
+.button-warning:hover {
+    -fx-background-color: #F57C00;
+}
+
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-pref-height: 35px;
+    -fx-font-size: 13px;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.text-area {
+    -fx-pref-row-count: 10;
+}
+
+.table-view {
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-padding: 8 5;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.table-row-cell {
+    -fx-cell-size: 35px;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E3F2FD;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #1976D2;
+}
+
+.table-cell {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-size: 12px;
+}
+
+.titled-pane {
+    -fx-text-fill: #333333;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-background-radius: 4 4 0 0;
+    -fx-padding: 10 15;
+}
+
+.titled-pane > .title > .text {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .content {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 1 1 1;
+    -fx-padding: 15;
+}
+
+.progress-bar {
+    -fx-pref-height: 20px;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #2196F3;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #e0e0e0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}
+
+.label-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.label-info {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.label-success {
+    -fx-text-fill: #4CAF50;
+    -fx-font-weight: bold;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.label-warning {
+    -fx-text-fill: #FF9800;
+    -fx-font-weight: bold;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.label-danger {
+    -fx-text-fill: #f44336;
+    -fx-font-weight: bold;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.vbox, .hbox {
+    -fx-spacing: 10;
+}
+
+.grid-pane {
+    -fx-hgap: 10;
+    -fx-vgap: 10;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.separator {
+    -fx-padding: 10 0;
+}
+
+.border-pane {
+    -fx-background-color: white;
+}
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);
+}
+
+.stat-card .value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.stat-card .label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.check-box {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.combo-box .list-cell {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.alert {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.alert .header-panel .label {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-size: 14px;
+}
+
+.alert .content.label {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.tooltip {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    -fx-font-size: 12px;
+}
+
+.menu-bar {
+    -fx-background-color: #f5f5f5;
+}
+
+.menu-bar .menu {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.menu-item .label {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.dialog-pane {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+.dialog-pane .content.label {
+    -fx-font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
