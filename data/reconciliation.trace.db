@@ -1,0 +1,40 @@
+2026-05-02 16:06:01.610565+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Unknown data type: "IDX_TRANS_NO"; SQL statement:
+-- 交易流水表（内部系统）
+CREATE TABLE IF NOT EXISTS internal_transaction (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    trans_no VARCHAR(64) NOT NULL UNIQUE,
+    channel VARCHAR(32) NOT NULL,
+    amount DECIMAL(18,2) NOT NULL,
+    trans_time TIMESTAMP NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    merchant_no VARCHAR(64),
+    order_no VARCHAR(64),
+    fee DECIMAL(18,2),
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_trans_no (trans_no),
+    INDEX idx_channel (channel),
+    INDEX idx_trans_time (trans_time)
+) [50004-240]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.readIfDataType1(Parser.java:5908)
+	at org.h2.command.Parser.readIfDataType(Parser.java:5739)
+	at org.h2.command.Parser.parseColumnWithType(Parser.java:5721)
+	at org.h2.command.Parser.parseColumnForTable(Parser.java:5600)
+	at org.h2.command.Parser.parseTableColumnDefinition(Parser.java:8983)
+	at org.h2.command.Parser.parseCreateTable(Parser.java:8926)
+	at org.h2.command.Parser.parseCreate(Parser.java:6483)
+	at org.h2.command.Parser.parsePrepared(Parser.java:648)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:647)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:563)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1160)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at com.reconciliation.util.DBInitializer.initialize(DBInitializer.java:29)
+	at com.reconciliation.Main.main(Main.java:22)

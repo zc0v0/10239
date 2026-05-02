@@ -23,8 +23,19 @@ public class Main {
         
         if (args.length > 0 && args[0].equals("gui")) {
             System.out.println("启动GUI模式...");
-            com.reconciliation.ui.ReconciliationApp.main(args);
-            return;
+            try {
+                Class<?> appClass = Class.forName("com.reconciliation.ui.ReconciliationApp");
+                java.lang.reflect.Method mainMethod = appClass.getMethod("main", String[].class);
+                mainMethod.invoke(null, (Object) args);
+                return;
+            } catch (ClassNotFoundException e) {
+                System.out.println("错误: 未找到JavaFX运行时环境。");
+                System.out.println("请安装JavaFX或使用命令行模式运行。");
+                System.out.println("");
+            } catch (Exception e) {
+                System.out.println("启动GUI失败: " + e.getMessage());
+                System.out.println("");
+            }
         }
         
         Scanner scanner = new Scanner(System.in);
@@ -62,8 +73,18 @@ public class Main {
                         break;
                     case 6:
                         System.out.println("启动GUI界面...");
-                        com.reconciliation.ui.ReconciliationApp.main(args);
-                        return;
+                        try {
+                            Class<?> appClass = Class.forName("com.reconciliation.ui.ReconciliationApp");
+                            java.lang.reflect.Method mainMethod = appClass.getMethod("main", String[].class);
+                            mainMethod.invoke(null, (Object) args);
+                            return;
+                        } catch (ClassNotFoundException e) {
+                            System.out.println("错误: 未找到JavaFX运行时环境。");
+                            System.out.println("请安装JavaFX或使用命令行模式运行。");
+                        } catch (Exception e) {
+                            System.out.println("启动GUI失败: " + e.getMessage());
+                        }
+                        break;
                     case 0:
                         System.out.println("感谢使用，再见！");
                         return;

@@ -170,12 +170,12 @@ public class TestDataGenerator {
         Timestamp endTime = Timestamp.valueOf("2026-05-01 23:59:59");
         
         for (String channel : CHANNELS) {
-            List<InternalTransaction> internalTrans = generateInternalTransactions(100, channel, startTime, endTime);
+            List<InternalTransaction> internalTrans = generateInternalTransactions(20, channel, startTime, endTime);
             internalDAO.batchInsert(internalTrans);
             System.out.println("Inserted " + internalTrans.size() + " internal transactions for " + channel);
             
             List<ChannelTransaction> channelTrans = generateChannelTransactions(
-                internalTrans, channel, 90, 5, 3, 2);
+                internalTrans, channel, 85, 2, 1, 1);
             channelDAO.batchInsert(channelTrans);
             System.out.println("Inserted " + channelTrans.size() + " channel transactions for " + channel);
         }
